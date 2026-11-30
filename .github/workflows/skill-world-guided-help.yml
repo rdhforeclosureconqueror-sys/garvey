@@ -24,3 +24,10 @@ jobs:
         run: node tests/gamehub/skill-world/guided-help.test.js
       - name: Skill World generator regression
         run: node tests/gamehub/skill-world/skill-world-generator.test.js
+      - name: Grade 5 batch checkpoint
+        run: |
+          node --test tests/gamehub/skill-world/grade5-batch-checkpoint.test.js
+          node --test tests/gamehub/skill-world/g5m-*.test.js
+          node --test tests/gamehub/assessment-mvp-grade5-math-quality.test.js
+          node --test tests/youth-development/grade5-genius-learning-lanes.test.js tests/youth-development/skill-world-genius-activation.test.js
+          node --test tests/skill-world-answer-support.test.js

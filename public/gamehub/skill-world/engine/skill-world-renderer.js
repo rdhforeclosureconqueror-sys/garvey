@@ -16,9 +16,29 @@
     const count = state.questionHelpCounts?.[placement];
     return Number.isInteger(count) && count >= 0 ? count : null;
   }
-  function submitAnswer(state,zone,question,answer){const k=key(zone,question); if(state.answeredByZoneQuestion[k]?.submitted){return state.lastResult;} const correct=evaluateAnswer(question,answer); state.attempts++; state.answeredByZoneQuestion[k]={answer,submitted:true,correct,help_openings_before_submission:helpCountAtSubmission(state,'mission',zone,question)}; if(correct){state.correct++; state.stars++;} else if(question.misconception_tag){state.misconceptionTags.push(question.misconception_tag);} state.lastResult={correct,correctAnswer:getCorrectAnswer(question)}; return state.lastResult;}
+  function submitAnswer(state,zone,question,answer){
+    const k = key(zone,question);
+    const previous = state.answeredByZoneQuestion[k];
+    if(previous?.correct || previous?.revealed) return previous.result || {correct:Boolean(previous.correct),correctAnswer:getCorrectAnswer(question),revealed:Boolean(previous.revealed)};
+    const correct = evaluateAnswer(question,answer);
+    const result = {correct,correctAnswer:getCorrectAnswer(question)};
+    state.attempts++;
+    state.answeredByZoneQuestion[k] = {answer,submitted:true,correct,result,attempts:(previous?.attempts||0)+1,help_openings_before_submission:helpCountAtSubmission(state,'mission',zone,question)};
+    if(correct){state.correct++;state.stars++;}
+    else if(question.misconception_tag) state.misconceptionTags.push(question.misconception_tag);
+    state.lastResult = result;
+    return result;
+  }
   function retryAnswer(state,zone,question){delete state.answeredByZoneQuestion[key(zone,question)]; state.lastResult=null; return true;}
-  function showAnswerAndContinue(state,zone,question){const k=key(zone,question); if(!state.answeredByZoneQuestion[k]){state.attempts++; state.answeredByZoneQuestion[k]={answer:null,submitted:false,revealed:true,correct:false}; if(question.misconception_tag){state.misconceptionTags.push(question.misconception_tag);} } return {correct:false,correctAnswer:getCorrectAnswer(question),revealed:true};}
+  function showAnswerAndContinue(state,zone,question){
+    const k = key(zone,question);
+    const previous = state.answeredByZoneQuestion[k];
+    if(!previous){state.attempts++;if(question.misconception_tag)state.misconceptionTags.push(question.misconception_tag);}
+    const result = {correct:Boolean(previous?.correct),correctAnswer:getCorrectAnswer(question),revealed:true};
+    state.answeredByZoneQuestion[k] = {...previous,answer:previous?.answer??null,submitted:Boolean(previous?.submitted),correct:Boolean(previous?.correct),revealed:true,result};
+    state.lastResult = result;
+    return result;
+  }
   function ensureDrillState(state){if(!state.drill){state.drill=createDrillState();} const d=state.drill; if(!d.view)d.view='center'; if(!d.levelAnswers)d.levelAnswers={}; if(!d.levelResults)d.levelResults=[]; if(!d.completedLevels)d.completedLevels=[]; if(!d.levelSummaries)d.levelSummaries={}; return d;}
   function levelBanks(pkg){return Array.isArray(pkg.level_banks)?pkg.level_banks:[];}
   function hasRealLevelBanks(pkg){return levelBanks(pkg).length>0;}
@@ -134,7 +154,7 @@
     let index=0;
     return grade4MathLearningPath(pkg).replace(/<p class="thinking-note"><strong>🎯 Your turn:<\/strong>/g,()=>`${grade4LessonInteraction((levels[index]?.questions||[])[1]||{},index++)}<p class="thinking-note"><strong>🎯 Your turn:</strong>`);
   }
-  function guidedHintHtml(q,pkg){const helper=globalThis.SkillWorldGuidedHelp; if(Number(pkg?.grade)===4&&String(pkg?.subject||'').toLowerCase()==='math'&&helper?.render){return `<div class="hint-box guided-hint-box">${helper.render(q)}</div>`;} return `<div class="hint-box"><span>${esc(q.hints?.[0]||q.hint_ladder?.[0]||'Use the visual model first.')}</span></div>`;}
+  function guidedHintHtml(q,pkg){const helper=globalThis.SkillWorldGuidedHelp; if([4,5].includes(Number(pkg?.grade))&&String(pkg?.subject||'').toLowerCase()==='math'&&helper?.render){return `<div class="hint-box guided-hint-box">${helper.render(q)}</div>`;} return `<div class="hint-box"><span>${esc(q.hints?.[0]||q.hint_ladder?.[0]||'Use the visual model first.')}</span></div>`;}
   function questionCard(q,zone,state,pkg){const answered=questionAnswered(state,zone,q); return `<article class="question-card" data-step-index="${esc(state.stepIndex||0)}"><div class="question-layout"><div class="kid-visual-area skill-visual">${VisualRegistry.render(q,{mode:'question'})}</div><div class="answer-panel">${questionNarrationHtml(q,pkg)}<h3>${esc(q.prompt)}</h3>${audioSupportHtml(q)}${guidedHintHtml(q,pkg)}${answerControls(q)}<div class="feedback-card feedback-area" aria-live="polite">Choose an answer, or ask for help.</div><button id="show" class="continue-button">Show Answer</button><button id="next" class="continue-button mission-next" ${answered?'':'disabled'}>Next</button></div></div></article>`;}
   function profileActions(pkg){if(hasRealLevelBanks(pkg)){return `<a class="primary continue-skill-practice" href="/skill-world/${encodeURIComponent(pkg.skill_id)}/drill">Continue to Skill Practice</a>`;} if(levelBanksPlanned(pkg)){return `<p class="coming-soon skill-practice-coming-soon">Skill Practice coming soon.</p>`;} return '';}
   function profileHtml(p,state,profile){const pageAudio=pageNarrationHtml(p,p,'profile'); const mission=(profile||state.profile)?.mission_growth||{attempts:state.attempts||0,correct:state.correct||0,accuracy_percent:(state.attempts?Math.round((state.correct/state.attempts)*100):0),hints_used:state.hintsUsed||0,mission_mastery:'in progress'}; return `<section class="${screenClass('profile-screen','Profile',p,state)}" data-step="Profile"><h2>Growth/Profile screen</h2>${pageAudio}<div class="growth-profile"><h3>Mission growth data</h3><p>Attempts: ${mission.attempts} · Correct: ${mission.correct} · Accuracy: ${mission.accuracy_percent}% · Hints: ${mission.hints_used} · Mission mastery: ${esc(mission.mission_mastery)}</p><h3>Recommended next skill</h3><p>Recommendation: ${esc((profile||state.profile)?.recommended_next_skill||p.next_skill_id||'keep practicing this mission')}</p></div><div class="screen-actions safe-bottom">${profileActions(p)}<a class="continue-button exit-hub" href="/gamehub/adaptive-grade1-v2.html">Exit to Adaptive Hub</a><button class="primary replay-mission">Replay Mission</button></div></section>`;}

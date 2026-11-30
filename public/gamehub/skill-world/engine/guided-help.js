@@ -49,7 +49,142 @@
     const variants=examples[Object.keys(examples).find((prefix)=>id.startsWith(prefix))];
     return variants?choose(variants):null;
   }
+  function grade5MathExample(question) {
+    const id = String(question?.question_id || question?.id || '');
+    const prompt = String(question?.prompt || '').toLowerCase();
+    const make = (title, problem, steps) => ({ title, problem, steps });
+    if (id.startsWith('G5M_FR_002')) {
+      if (/\d+\s+\d+\//.test(prompt)) return make('Multiply mixed numbers', 'Multiply 2 2/5 × 1 1/3.', [
+        'Convert each mixed number: (2 × 5 + 2)/5 = 12/5 and (1 × 3 + 1)/3 = 4/3.',
+        'Use the rule (a/b) × (c/d) = (a × c)/(b × d). Here 12 × 4 = 48 and 5 × 3 = 15.',
+        'Simplify 48/15 = 16/5 = 3 1/5. Draw groups or an area model to represent the factors.',
+        'Check the size: 2 2/5 multiplied by a number greater than 1 should increase. Now use your own factors.'
+      ]);
+      return make('Multiply fractions with an area model', 'Find 4/9 of 3/8.', [
+        '“Of” means multiply. Use (a/b) × (c/d) = (a × c)/(b × d). A whole-number factor can be written over 1.',
+        'Draw a rectangle with 9 rows and 8 columns, making 72 equal cells. Shade 4 rows in one direction and 3 columns in another.',
+        'The overlap covers 4 × 3 = 12 cells out of 72. Thus 4/9 × 3/8 = 12/72 = 1/6.',
+        'Both factors are between 0 and 1, so the product is smaller than each factor. Build the model using your own numbers.'
+      ]);
+    }
+    if (id.startsWith('G5M_FR_003')) {
+      if (/\d+\s*÷\s*1\//.test(prompt)) return make('Count fraction-sized groups', 'How many 1/7-length pieces fit in 3 whole lengths?', [
+        'Identify the group size, 1/7. The question asks for the number of groups.',
+        'Draw 3 equal wholes and partition each into 7 equal pieces.',
+        'Count 3 × 7 = 21 pieces. Therefore 3 ÷ 1/7 = 21.',
+        'Check: 21 × 1/7 = 3. Use your own whole amount and fraction-sized groups.'
+      ]);
+      return make('Share a unit fraction equally', 'Share 1/7 of a ribbon among 4 children.', [
+        'The amount being shared is 1/7. The divisor, 4, tells how many equal shares to make.',
+        'Draw one whole in 7 equal sections, then split each section into 4 equal pieces.',
+        'Each share is one of 7 × 4 = 28 pieces of the whole. Thus 1/7 ÷ 4 = 1/28.',
+        'Check: 4 × 1/28 = 1/7. A share must be smaller than the starting fraction.'
+      ]);
+    }
+    if (id.startsWith('G5M_NBT_001')) {
+      if (/round/.test(prompt)) return make('Round a decimal', 'Round 6.284 to the nearest hundredth.', [
+        'The hundredths digit is 8. The deciding digit immediately to its right is 4.',
+        'Locate 6.284 between 6.28 and 6.29 on a number line.',
+        'Because the deciding digit is below 5, keep the hundredths digit. The rounded number is 6.28.',
+        'Check that 6.284 is closer to 6.28 than to 6.29. Use the requested place in your question.'
+      ]);
+      if (/compar|greater|less/.test(prompt)) return make('Compare decimals by place value', 'Compare 0.628 and 0.63.', [
+        'Write equivalent decimal forms with matching places: 0.628 and 0.630.',
+        'Compare left to right. The tenths digits match, then compare hundredths: 2 is less than 3.',
+        'Therefore 0.628 < 0.630, which is the same as 0.628 < 0.63.',
+        'Check on a number line: the smaller number lies farther left. Extra trailing zeros preserve value.'
+      ]);
+      if (/×|multiply|÷|divid|power/.test(prompt)) return make('Scale a decimal by a power of ten', 'Compare 6.284 × 100 and 6.284 ÷ 100.', [
+        'Multiplication by 100 makes each digit worth 100 times as much. Division by 100 makes it worth one hundredth as much.',
+        'Move digits two place-value columns left for multiplication: 6.284 × 100 = 628.4.',
+        'Move digits two columns right for division: 6.284 ÷ 100 = 0.06284. Fill empty places with zeros.',
+        'Check using the inverse operation. Read the operation and power of ten in your own question.'
+      ]);
+      return make('Read digit, place and value', 'What is the value of 6 in 36.284?', [
+        'Label tens, ones, tenths, hundredths and thousandths in a place-value chart.',
+        'Put 3 in tens, 6 in ones, 2 in tenths, 8 in hundredths and 4 in thousandths.',
+        'A digit’s value is digit × place value. Here 6 × 1 = 6. In 0.628, the same digit has value 6 × 0.1 = 0.6.',
+        'Distinguish a digit from its value and its place name. Use your chart to answer the question asked.'
+      ]);
+    }
+    if (id.startsWith('G5M_NBT_002')) {
+      if (/÷|divid|remainder|leftover|van|bus/.test(prompt)) return make('Divide and interpret the remainder', 'Share 157 items into groups of 6.', [
+        'Use dividend = divisor × quotient + remainder. Estimate the number of complete groups.',
+        'Split 157 into 120 + 36 + 1. There are 20 groups in 120 and 6 groups in 36.',
+        'Thus 157 ÷ 6 = 26 remainder 1. Check 6 × 26 + 1 = 157, with remainder smaller than 6.',
+        'Use the context: 26 full groups, 1 leftover item, or 27 containers if every item must fit. Read what your problem asks.'
+      ]);
+      return make('Multiply using partial products', 'Find 43 × 26.', [
+        'Decompose by place value: 43 = 40 + 3 and 26 = 20 + 6.',
+        'Use an area model with four parts: 40 × 20 = 800, 40 × 6 = 240, 3 × 20 = 60 and 3 × 6 = 18.',
+        'Add the partial products: 800 + 240 + 60 + 18 = 1118. Align the place values in the standard algorithm.',
+        'Check against 40 × 25 = 1000. Your exact result should be reasonably close to your estimate.'
+      ]);
+    }
+    if (id.startsWith('G5M_NBT_003')) {
+      if (/÷|divid/.test(prompt)) return make('Divide decimals with equivalent quotients', 'Find 4.32 ÷ 0.12.', [
+        'Multiply both dividend and divisor by the same power of ten to make the divisor a whole number.',
+        'Here multiply each by 100: 4.32 ÷ 0.12 = 432 ÷ 12.',
+        'Since 12 × 36 = 432, the quotient is 36. Scaling both numbers equally preserved the quotient.',
+        'Check using the original numbers: 36 × 0.12 = 4.32. Repeat with your own dividend and divisor.'
+      ]);
+      if (/×|multiply|cost of|each|snack/.test(prompt)) return make('Multiply decimals', 'Find 2.35 × 0.4.', [
+        'Treat the factors as whole numbers first: 235 × 4 = 940.',
+        'The factors contain three decimal places in total, so the product is 0.940 = 0.94.',
+        'An area model gives the same result: 2 × 0.4 = 0.8 and 0.35 × 0.4 = 0.14. Add to get 0.94.',
+        'Check the scale: multiplying by 0.4 should give less than 2.35. Keep any money or measurement units.'
+      ]);
+      if (/subtract|−| - /.test(prompt)) return make('Subtract decimals by place value', 'Find 7.52 − 2.86.', [
+        'Align decimal points so each column contains equal place values.',
+        'Regroup one tenth as ten hundredths: 12 hundredths minus 6 hundredths is 6 hundredths.',
+        'Regroup one whole into ten tenths. Then 14 tenths minus 8 tenths is 6 tenths, and 6 ones minus 2 ones is 4. The difference is 4.66.',
+        'Check with addition: 4.66 + 2.86 = 7.52. Return to your own subtraction.'
+      ]);
+      return make('Add decimals by place value', 'Find 2.47 + 1.86.', [
+        'Align decimal points. Equal columns must represent equal units, tenths and hundredths.',
+        'Add hundredths: 7 + 6 = 13 hundredths. Write 3 hundredths and regroup 1 tenth.',
+        'Add tenths: 4 + 8 + 1 = 13 tenths. Regroup 1 whole, then add ones: 2 + 1 + 1 = 4. The sum is 4.33.',
+        'Check with subtraction: 4.33 − 1.86 = 2.47. An estimate of about 4 supports the result.'
+      ]);
+    }
+    if (id.startsWith('G5M_MD_001')) {
+      if (/volume|prism|cube|layer/.test(prompt)) return make('Find volume by layers', 'A rectangular prism is 7 cm long, 3 cm wide and 2 cm high.', [
+        'Use volume = length × width × height, or base area × height.',
+        'One base layer has 7 × 3 = 21 square-centimeter positions for unit cubes.',
+        'Two layers contain 21 × 2 = 42 unit cubes. The volume is 42 cubic centimeters.',
+        'Check by counting cubes in each layer and multiplying by the number of layers. Keep square units for area and cubic units for volume.'
+      ]);
+      if (/plot|measurement.*at|data/.test(prompt)) return make('Read a fractional line plot', 'A sample has two marks at 1/2 inch and three marks at 3/4 inch.', [
+        'Read the axis labels and determine the value of each tick. One mark represents one measurement.',
+        'Count only the marks above the requested tick. At 3/4 inch there are 3 measurements.',
+        'For the total number of measurements, add frequencies: 2 + 3 = 5. For total length, use 2 × 1/2 + 3 × 3/4 = 3 1/4 inches.',
+        'Choose frequency, difference or total length according to the question. Recount the plotted marks to verify.'
+      ]);
+      return make('Convert units using a known relationship', 'Convert 7 yards to feet.', [
+        'Identify the starting and requested units. One yard equals 3 feet.',
+        'A yard is larger than a foot, so the numerical count increases when converting yards to feet.',
+        'Multiply 7 × 3 = 21 feet. In the reverse direction, 21 ÷ 3 = 7 yards.',
+        'Check with the inverse conversion. Use the relationship for your own units, such as 12 inches per foot or 100 centimeters per meter.'
+      ]);
+    }
+    if (id.startsWith('G5M_GM_001')) return make('Connect a rule, table and coordinate pair', 'Use y = 2x + 3 when x = 4.', [
+      'The first coordinate is x, the horizontal position. The second is y, the vertical position.',
+      'Apply the rule in order: multiply 4 by 2, then add 3. Thus y = 11.',
+      'Write the pair (4, 11). Start at the origin, move 4 right and 11 up. A table row contains x = 4 and y = 11.',
+      'Check by substituting the x-value back into the rule. For a plotted point, trace horizontally and vertically to read the axes.'
+    ]);
+    if (id.startsWith('G5M_GM_002')) return make('Classify shapes using their properties', 'A figure has four equal sides and four right angles. Which families contain it?', [
+      'List only the stated properties. Four sides make it a quadrilateral.',
+      'Four right angles also make it a rectangle. Four equal sides also make it a rhombus.',
+      'Together these properties make it a square. A square belongs to all of these broader families.',
+      'Check the exact category requested. Draw and label a different figure, then test every defining property before selecting a category.'
+    ]);
+    return null;
+  }
+
   function example(question){
+    const grade5 = grade5MathExample(question);
+    if (grade5) return grade5;
     const prompt=String(question?.prompt||question?.question||'');
     const id=String(question?.id||question?.question_id||'');
     if(id.startsWith('G4M_')&&!id.startsWith('G4M_FR_002'))return grade4MathExample(question);
