@@ -1,5 +1,7 @@
 "use strict";
 
+const { summarizeAnswerSupport } = require("./skillWorldAnswerSupport");
+
 const { buildWeeklyLearningRhythm } = require("./learningRhythmService");
 
 const DEFAULT_SKILL_WORLD_TOTAL = 6;
@@ -98,11 +100,11 @@ async function buildLearningJourney(pool, { childId, parentProfileId = null, chi
     WHERE s.learner_id::text=$1${parentFilter}
     GROUP BY s.id
     ORDER BY COALESCE(s.completed_at, s.updated_at, s.created_at) DESC`, params);
-  const skillWorldsRaw = await queryOptional(pool, `SELECT child_id::text, parent_profile_id::text, learner_display_name, skill_id, mode, status, progress_percent, attempts, correct, score_percent, hints_used, last_step, created_at, updated_at FROM skill_world_progress WHERE child_id::text=$1${parentFilter} ORDER BY updated_at DESC`, params);
+  const skillWorldsRaw = await queryOptional(pool, `SELECT child_id::text, parent_profile_id::text, learner_display_name, skill_id, mode, status, progress_percent, attempts, correct, score_percent, hints_used, state_snapshot, last_step, created_at, updated_at FROM skill_world_progress WHERE child_id::text=$1${parentFilter} ORDER BY updated_at DESC`, params);
   const adaptiveRows = await queryOptional(pool, `SELECT child_id::text, parent_profile_id::text, learner_display_name, grade, runtime_version, selected_skill_id, checkpoint_attempts, correct_count, total_count, hint_usage_count, mastery_band, next_recommended_skill_id, created_at, updated_at FROM adaptive_v2_skill_progress WHERE child_id::text=$1${parentFilter} ORDER BY updated_at DESC`, params);
   const checkpointRows = await queryOptional(pool, `SELECT child_id::text, parent_profile_id::text, skill_id, checkpoint_id, is_correct, mastery_band_after, next_recommended_skill_id, created_at FROM adaptive_v2_checkpoint_attempts WHERE child_id::text=$1${parentFilter} ORDER BY created_at DESC LIMIT 50`, params);
   const learningActivityEvents = await queryOptional(pool, `SELECT child_id::text, parent_profile_id::text, event_type, session_id, activity_id, skill_id, duration_seconds, practice_tags, genius_dimension_codes, observation, created_at FROM garvey_learning_activity_events WHERE child_id::text=$1${parentFilter} ORDER BY created_at ASC LIMIT 500`, params);
-  const skillWorlds = skillWorldsRaw.map((row) => ({ skill_id: toText(row.skill_id), mode: toText(row.mode || "mission"), status: normalizeStatus(row.status, toNumber(row.progress_percent)), current_lesson_or_step: toText(row.last_step) || "Not started", progress_percent: clamp(toNumber(row.progress_percent), 0, 100), score_percent: toNumber(row.score_percent), attempts: toNumber(row.attempts), correct: toNumber(row.correct), hints_used: toNumber(row.hints_used), last_activity_at: toIso(row.updated_at || row.created_at), child_id: cid }));
+  const skillWorlds = skillWorldsRaw.map((row) => ({ skill_id: toText(row.skill_id), mode: toText(row.mode || "mission"), status: normalizeStatus(row.status, toNumber(row.progress_percent)), current_lesson_or_step: toText(row.last_step) || "Not started", progress_percent: clamp(toNumber(row.progress_percent), 0, 100), score_percent: toNumber(row.score_percent), attempts: toNumber(row.attempts), correct: toNumber(row.correct), hints_used: toNumber(row.hints_used), answer_support: summarizeAnswerSupport(row.state_snapshot), last_activity_at: toIso(row.updated_at || row.created_at), child_id: cid }));
   const latestProgress = adaptiveRows[0] || null;
   const inProgressSkill = skillWorlds.find((r) => r.status === "in_progress") || null;
   const recommendation = recommendationFor({ latestProgress, checkpointRows, inProgressSkill, skillWorlds, assessments });
