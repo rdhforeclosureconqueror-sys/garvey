@@ -2909,6 +2909,19 @@ function renderLiveYouthParentDashboardPage() {
             '<p class="muted">' + esc(insights.note || '') + '</p></div>';
         }
 
+        function renderAnswerSupport(worlds) {
+          const rows = (worlds || []).filter(world => world.answer_support && (world.answer_support.submitted || world.answer_support.revealed)).slice(0, 5).map(function(world) {
+            const evidence = world.answer_support;
+            return '<li><strong>' + esc(parentFriendlyLearningArea(world.skill_id)) + '</strong> · ' + esc(world.skill_id) +
+              '<p>Correct with Help opened before submission: ' + esc(evidence.correct_with_help) +
+              ' · Still practicing after Help: ' + esc(evidence.incorrect_with_help) +
+              ' · No Help recorded before submission: ' + esc(evidence.no_recorded_help) +
+              ' · Support history unavailable: ' + esc(evidence.support_unknown) +
+              ' · Answer revealed: ' + esc(evidence.revealed) + '</p></li>';
+          }).join('');
+          return rows ? '<h3>How your child used Help</h3><p>These are the latest saved question outcomes in each skill. Support history describes recorded Help use.</p><ul class="activity-list">' + rows + '</ul>' : '';
+        }
+
         function renderAdaptiveSummary(summary, scopedChild) {
           const host = document.getElementById("adaptiveLearningSummary");
           const status = document.getElementById("adaptiveLearningStatus");
@@ -2941,6 +2954,7 @@ function renderLiveYouthParentDashboardPage() {
             metric('Last learning day', formatDate(summary.last_activity_at)),
             '</div>',
             renderAssessmentLearningInsights(summary.assessment_learning_insights),
+            renderAnswerSupport(summary.skill_worlds),
             '<p><strong>What to do next:</strong> Open the learning hub and continue the next recommended ' + esc(parentFriendlyLearningArea(summary.next_recommended_learning_activity || summary.current_skill_world)).toLowerCase() + ' activity.</p>',
             '<p><a class="btn btn-secondary" href="' + esc(sightMemoryHref(scopedChild)) + '">🧠 Open Sight Memory practice →</a></p>',
             '<div id="grade4QuestionGeniusMap"></div>',
