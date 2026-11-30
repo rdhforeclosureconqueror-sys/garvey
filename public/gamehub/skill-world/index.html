@@ -96,7 +96,7 @@
 	   const startLevel=e.target.closest('.start-level');
 	   if(startLevel){SkillWorldRenderer.selectLevel(state,Number(startLevel.dataset.levelIndex)); render(); return;}
 	   const drillHint=e.target.closest('#drill-hint');
-	   if(drillHint){SkillWorldRenderer.useHint(state); const fb=drillHint.closest('.drill-question-card').querySelector('.drill-feedback'); fb.innerHTML=SkillWorldGuidedHelp.render(activeDrillQuestion()); return;}
+	   if(drillHint){SkillWorldRenderer.useHint(state); const fb=drillHint.closest('.drill-question-card').querySelector('.drill-feedback'); fb.innerHTML=SkillWorldGuidedHelp.render(activeDrillQuestion()); savePersistedSkillWorld(); return;}
 	   const drillShow=e.target.closest('#drill-show');
 	   if(drillShow){const section=drillShow.closest('section'); const r=SkillWorldRenderer.showLevelAnswer(state,activeDrillLevel(),activeDrillQuestion()); drillFeedback(section,r); const fb=section.querySelector('.drill-feedback'); if(fb)fb.textContent=`Answer: ${r.correctAnswer}. Review the method before continuing.`; savePersistedSkillWorld(); return;}
 		   const sequenceMove=e.target.closest('.sequence-move-up,.sequence-move-down');
@@ -140,9 +140,9 @@
    const lessonNav=e.target.closest('.g5-fraction-next,.g5-fraction-prev');
    if(lessonNav){const pages=[...app.querySelectorAll('[data-fraction-lesson-page]')];const active=pages.findIndex(el=>!el.hidden);if(active<0)return;const next=lessonNav.classList.contains('g5-fraction-prev')?Math.max(0,active-1):Math.min(pages.length-1,active+1);pages.forEach((el,i)=>el.hidden=i!==next);pages[next]?.querySelector('h4')?.setAttribute('tabindex','-1');pages[next]?.querySelector('h4')?.focus();return;}
    const hint=e.target.closest('#hint');
-   if(hint){SkillWorldRenderer.useHint(state); const fb=hint.closest('.question-card').querySelector('.feedback-area'); fb.innerHTML=SkillWorldGuidedHelp.render(activeQuestion(hint.closest('.screen')).q); const statTemp=document.createElement('div'); statTemp.innerHTML=SkillWorldRenderer.renderStats(state,p); app.querySelector('.sw-stats').innerHTML=statTemp.querySelector('.sw-stats').innerHTML; return;}
+   if(hint){SkillWorldRenderer.useHint(state); const fb=hint.closest('.question-card').querySelector('.feedback-area'); fb.innerHTML=SkillWorldGuidedHelp.render(activeQuestion(hint.closest('.screen')).q); const statTemp=document.createElement('div'); statTemp.innerHTML=SkillWorldRenderer.renderStats(state,p); app.querySelector('.sw-stats').innerHTML=statTemp.querySelector('.sw-stats').innerHTML; savePersistedSkillWorld(); return;}
    const show=e.target.closest('#show');
-   if(show){const section=show.closest('.screen'); const {zone,q}=activeQuestion(section); const r=SkillWorldRenderer.showAnswerAndContinue(state,zone,q); const fb=section.querySelector('.feedback-area'); fb.className='feedback-card feedback-area wrong'; fb.textContent=`Answer: ${r.correctAnswer}. Press Next when you are ready!`; updateQuestionNext(section); return;}
+   if(show){const section=show.closest('.screen'); const {zone,q}=activeQuestion(section); const r=SkillWorldRenderer.showAnswerAndContinue(state,zone,q); const fb=section.querySelector('.feedback-area'); fb.className='feedback-card feedback-area wrong'; fb.textContent=`Answer: ${r.correctAnswer}. Press Next when you are ready!`; updateQuestionNext(section); savePersistedSkillWorld(); return;}
    const ans=e.target.closest('.ans');
    if(ans){const section=ans.closest('.screen'); const {zone,q}=activeQuestion(section); const r=SkillWorldRenderer.submitAnswer(state,zone,q,ans.dataset.val); answerFeedback(section,r); updateQuestionNext(section); savePersistedSkillWorld(); return;}
    const submit=e.target.closest('#submit');
