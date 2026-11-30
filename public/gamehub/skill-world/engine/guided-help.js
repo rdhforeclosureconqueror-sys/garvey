@@ -173,6 +173,12 @@
       'Write the pair (4, 11). Start at the origin, move 4 right and 11 up. A table row contains x = 4 and y = 11.',
       'Check by substituting the x-value back into the rule. For a plotted point, trace horizontally and vertically to read the axes.'
     ]);
+    if (id.startsWith('G5M_GM_002') && /triangle/.test(prompt)) return make('Classify a triangle by the requested property', 'A triangle has side lengths 7 cm, 7 cm and 10 cm. How can it be classified by sides?', [
+      'First identify whether the question asks about side lengths or angle measures.',
+      'For sides, compare lengths. Here two are equal and the third is different, so this example is isosceles.',
+      'For angles, use a separate test: one right angle means right, one angle above 90 degrees means obtuse, and all angles below 90 degrees means acute.',
+      'Check that your label describes the requested property. A triangle can have both a side classification and an angle classification.'
+    ]);
     if (id.startsWith('G5M_GM_002')) return make('Classify shapes using their properties', 'A figure has four equal sides and four right angles. Which families contain it?', [
       'List only the stated properties. Four sides make it a quadrilateral.',
       'Four right angles also make it a rectangle. Four equal sides also make it a rhombus.',
