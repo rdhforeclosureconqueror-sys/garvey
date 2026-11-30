@@ -73,3 +73,11 @@ test("measurement Help distinguishes conversion, volume and data reading", () =>
   assert.match(Help.example(pkg.level_banks[1].questions[0]).title, /volume/i);
   assert.match(Help.example(pkg.level_banks[3].questions[0]).title, /line plot/i);
 });
+
+test("fraction multiplication keeps its area model and division stories identify division", () => {
+  const Registry = require("../../../public/gamehub/skill-world/renderers/visual-model-registry");
+  const multiply = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../public/gamehub/skill-world/content/G5M_FR_002.skill-package.v1.json"), "utf8"));
+  const divide = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../public/gamehub/skill-world/content/G5M_FR_003.skill-package.v1.json"), "utf8"));
+  assert.match(Registry.render(multiply.level_banks[1].questions[0]), /data-renderer="fraction_area_model"/);
+  assert.match(Registry.render(divide.level_banks[3].questions[0]), /<strong>divide<\/strong>/);
+});
