@@ -53,3 +53,23 @@ test("geometry levels match their declared triangle, quadrilateral and hierarchy
   assert.ok(pkg.level_banks[3].questions.some(q => q.correct_answer === "rhombus"));
   assert.equal(new Set(pkg.level_banks.slice(1,4).flatMap(b => b.questions.map(q => q.prompt))).size, 30);
 });
+
+test("newly presented questions record zero Help while saved legacy answers retain unknown support", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../public/gamehub/skill-world/content/G5M_NBT_001.skill-package.v1.json"), "utf8"));
+  const q = pkg.level_banks[0].questions[0];
+  const state = Renderer.createState();
+  Renderer.renderQuestionCard(q, "practice", state, pkg);
+  Renderer.submitAnswer(state, "practice", q, q.correct_answer);
+  assert.equal(state.answeredByZoneQuestion["practice:"+q.question_id].help_openings_before_submission, 0);
+  const legacy = Renderer.createState();
+  legacy.answeredByZoneQuestion["practice:"+q.question_id] = {submitted:true,correct:false};
+  Renderer.renderQuestionCard(q, "practice", legacy, pkg);
+  Renderer.submitAnswer(legacy, "practice", q, q.correct_answer);
+  assert.equal(legacy.answeredByZoneQuestion["practice:"+q.question_id].help_openings_before_submission, null);
+});
+test("measurement Help distinguishes conversion, volume and data reading", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../public/gamehub/skill-world/content/G5M_MD_001.skill-package.v1.json"), "utf8"));
+  assert.match(Help.example(pkg.level_banks[0].questions[0]).title, /conversion|Convert/i);
+  assert.match(Help.example(pkg.level_banks[1].questions[0]).title, /volume/i);
+  assert.match(Help.example(pkg.level_banks[3].questions[0]).title, /line plot/i);
+});
