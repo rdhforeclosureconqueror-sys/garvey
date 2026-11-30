@@ -19,18 +19,19 @@
   "lesson": {
     "objective": "Fluently multiply and divide multi-digit whole numbers.",
     "key_vocabulary": [
-      "expression",
-      "pattern",
-      "coordinate",
+      "factor",
       "product",
+      "partial product",
+      "dividend",
+      "divisor",
       "quotient",
-      "decimal"
+      "remainder"
     ],
-    "concept_explanation": "Multi-Digit Whole Number Operations uses models to connect numbers, operations, and meanings before calculating. Careful labels help you choose the right operation and avoid common errors.",
+    "concept_explanation": "Break factors into place-value parts to connect an area model with the standard algorithm. For 27 × 13, multiply 27 × 10 = 270 and 27 × 3 = 81, then add 270 + 81 = 351. Division reverses multiplication: 180 ÷ 4 = 45 because 4 × 45 = 180. With a remainder, dividend = divisor × quotient + remainder. The remainder must be smaller than the divisor. A context may require full groups, leftover items or one additional container.",
     "visual_model": "algorithm_steps",
     "common_misconception": "A common mistake is misaligning digits by place value. Slow down and match each step to the model.",
     "real_world_connection": "Engineers, scientists, game designers, and community planners use these Grade Five math strategies to make accurate decisions.",
-    "lesson_summary": "Use the model, write the math clearly, and check that the answer fits the question for Multi-Digit Whole Number Operations."
+    "lesson_summary": "Use place-value parts, check with the inverse operation and interpret any remainder in context."
   },
   "worked_examples": [
     {
@@ -82,7 +83,15 @@
       ],
       "id": "G5M_NBT_002_WE1",
       "question_id": "G5M_NBT_002_WE1",
-      "text": "Watch how the tutor connects the visual model to the answer."
+      "text": "Find 27 × 13 by splitting 13 into 10 + 3. Multiply 27 × 10 = 270 and 27 × 3 = 81. Add the partial products: 270 + 81 = 351. Check that the result is close to 30 × 12 = 360.",
+      "page_audio": {
+        "text": "Find 27 × 13 by splitting 13 into 10 + 3. Multiply 27 × 10 = 270 and 27 × 3 = 81. Add the partial products: 270 + 81 = 351. Check that the result is close to 30 × 12 = 360.",
+        "label": "Read This Page",
+        "type": "page",
+        "repeat_count": 1,
+        "voice": "alloy",
+        "playback_preference": "cached_audio_first"
+      }
     },
     {
       "question_type": "multiple_choice",
@@ -134,7 +143,15 @@
       ],
       "id": "G5M_NBT_002_WE2",
       "question_id": "G5M_NBT_002_WE2",
-      "text": "Now watch a second guided demo before independent practice."
+      "text": "Find 31 × 14 by splitting 14 into 10 + 4. The partial products are 310 and 124. Adding gives 434. Check using 434 ÷ 14 = 31.",
+      "page_audio": {
+        "text": "Find 31 × 14 by splitting 14 into 10 + 4. The partial products are 310 and 124. Adding gives 434. Check using 434 ÷ 14 = 31.",
+        "label": "Read This Page",
+        "type": "page",
+        "repeat_count": 1,
+        "voice": "alloy",
+        "playback_preference": "cached_audio_first"
+      }
     }
   ],
   "hint_ladder": [

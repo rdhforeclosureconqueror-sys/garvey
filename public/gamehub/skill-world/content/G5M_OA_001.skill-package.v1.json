@@ -75,7 +75,15 @@
       ],
       "id": "G5M_OA_001_WE1",
       "question_id": "G5M_OA_001_WE1",
-      "text": "Watch how the tutor connects the visual model to the answer."
+      "text": "The words say to add 4 and 3 first, so group them with parentheses: (4 + 3). Then multiply that group by 6: (4 + 3) × 6. There are six groups of seven, giving 42 in all. The parentheses preserve the requested order.",
+      "page_audio": {
+        "text": "The words say to add 4 and 3 first, so group them with parentheses: (4 + 3). Then multiply that group by 6: (4 + 3) × 6. There are six groups of seven, giving 42 in all. The parentheses preserve the requested order.",
+        "label": "Read This Page",
+        "type": "page",
+        "repeat_count": 1,
+        "voice": "alloy",
+        "playback_preference": "cached_audio_first"
+      }
     },
     {
       "question_type": "multiple_choice",
@@ -121,7 +129,15 @@
       ],
       "id": "G5M_OA_001_WE2",
       "question_id": "G5M_OA_001_WE2",
-      "text": "Now watch a second guided demo before independent practice."
+      "text": "First group the sum of 5 and 4 as (5 + 4). Then multiply the group by 7, giving (5 + 4) × 7. The group has 9 items and there are 7 groups, so its value is 63. The expression records the grouping before evaluation.",
+      "page_audio": {
+        "text": "First group the sum of 5 and 4 as (5 + 4). Then multiply the group by 7, giving (5 + 4) × 7. The group has 9 items and there are 7 groups, so its value is 63. The expression records the grouping before evaluation.",
+        "label": "Read This Page",
+        "type": "page",
+        "repeat_count": 1,
+        "voice": "alloy",
+        "playback_preference": "cached_audio_first"
+      }
     }
   ],
   "hint_ladder": [
@@ -140,9 +156,9 @@
       "correct_answer": "(4 + 3) × 6",
       "misconception_tag": "parentheses_confusion",
       "hints": [
-        "Read the question and name the model first.",
-        "Underline the numbers and operation words.",
-        "Check your answer against the visual model."
+        "Focus: In “At the community garden, 6 teams each collect 4 cans in the morning and 3 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+        "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+        "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
       ],
       "feedback": {
         "correct": "Correct. Your reasoning matches the model.",
@@ -186,9 +202,9 @@
       "correct_answer": "(2, 3)",
       "misconception_tag": "coordinate_order_reversal",
       "hints": [
-        "Read the question and name the model first.",
-        "Underline the numbers and operation words.",
-        "Check your answer against the visual model."
+        "Focus: In “A maker fair has 4 tables. Each table needs 6 blue cards and 7 gold cards. Write an expression for all the cards.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+        "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+        "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
       ],
       "feedback": {
         "correct": "Correct. Your reasoning matches the model.",
@@ -227,9 +243,9 @@
       "correct_answer": "32",
       "misconception_tag": "operation_order_confusion",
       "hints": [
-        "Read the question and name the model first.",
-        "Underline the numbers and operation words.",
-        "Check your answer against the visual model."
+        "Focus: In “Evaluate (5 + 3) × 4.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+        "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+        "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
       ],
       "feedback": {
         "correct": "Correct. Your reasoning matches the model.",
@@ -288,9 +304,9 @@
           "correct_answer": "(4 + 3) × 6",
           "misconception_tag": "parentheses_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the community garden, 6 teams each collect 4 cans in the morning and 3 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -334,9 +350,9 @@
           "correct_answer": "(5 + 4) × 7",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the school supply drive, 7 teams each collect 5 cans in the morning and 4 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -386,9 +402,9 @@
           "correct_answer": "(6 + 2) × 5",
           "misconception_tag": "parentheses_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the science club, 5 teams each collect 6 cans in the morning and 2 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -432,9 +448,9 @@
           "correct_answer": "(8 + 3) × 4",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the neighborhood mural, 4 teams each collect 8 cans in the morning and 3 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -484,9 +500,9 @@
           "correct_answer": "(9 + 5) × 3",
           "misconception_tag": "parentheses_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the field day, 3 teams each collect 9 cans in the morning and 5 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -530,9 +546,9 @@
           "correct_answer": "(10 + 2) × 8",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the library team, 8 teams each collect 10 cans in the morning and 2 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -582,9 +598,9 @@
           "correct_answer": "(7 + 6) × 4",
           "misconception_tag": "parentheses_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the music workshop, 4 teams each collect 7 cans in the morning and 6 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -628,9 +644,9 @@
           "correct_answer": "(12 + 3) × 5",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the recycling project, 5 teams each collect 12 cans in the morning and 3 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -680,9 +696,9 @@
           "correct_answer": "(11 + 4) × 6",
           "misconception_tag": "parentheses_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the robotics club, 6 teams each collect 11 cans in the morning and 4 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -726,9 +742,9 @@
           "correct_answer": "(13 + 2) × 7",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Underline 'each', 'sum', 'difference', 'times' and 'then'. Which quantity is one group?",
-            "🔵 GROUP: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
-            "🟢 TRY ANOTHER: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
+            "Focus: In “At the community kitchen, 7 teams each collect 13 cans in the morning and 2 cans in the afternoon. Write an expression for the total number of cans.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: When the question says 'add first, then multiply', use parentheses: (a + b) × c.",
+            "Verify: Add 2 and 5, then multiply by 3 → (2 + 5) × 3. Build the expression for your question using its own numbers."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -788,9 +804,9 @@
           "correct_answer": "32",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (5 + 3) × 4.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -832,9 +848,9 @@
           "correct_answer": "50",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (6 + 4) × 5.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -882,9 +898,9 @@
           "correct_answer": "72",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (7 + 5) × 6.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -926,9 +942,9 @@
           "correct_answer": "42",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (8 + 6) × 3.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -976,9 +992,9 @@
           "correct_answer": "44",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (9 + 2) × 4.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1020,9 +1036,9 @@
           "correct_answer": "65",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (10 + 3) × 5.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1070,9 +1086,9 @@
           "correct_answer": "90",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (11 + 4) × 6.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1114,9 +1130,9 @@
           "correct_answer": "51",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (12 + 5) × 3.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1164,9 +1180,9 @@
           "correct_answer": "76",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (13 + 6) × 4.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1208,9 +1224,9 @@
           "correct_answer": "80",
           "misconception_tag": "operation_order_confusion",
           "hints": [
-            "🟣 FIND: Locate parentheses. They tell you what to calculate first.",
-            "🔵 ORDER: Solve inside ( ) before multiplying or dividing, then add or subtract.",
-            "🟢 TRY ANOTHER: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
+            "Focus: In “Evaluate (14 + 2) × 5.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Solve inside ( ) before multiplying or dividing, then add or subtract.",
+            "Verify: (2 + 4) × 3 → 6 × 3 → 18. Apply the same order to your question."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1268,9 +1284,9 @@
           "correct_answer": "16",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 3, then add 1.” What is the output for an input of 5?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1321,9 +1337,9 @@
           "correct_answer": "26",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 4, then add 2.” What is the output for an input of 6?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1380,9 +1396,9 @@
           "correct_answer": "23",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 5, then add 3.” What is the output for an input of 4?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1433,9 +1449,9 @@
           "correct_answer": "18",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 2, then add 4.” What is the output for an input of 7?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1492,9 +1508,9 @@
           "correct_answer": "23",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 3, then add 5.” What is the output for an input of 6?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1545,9 +1561,9 @@
           "correct_answer": "18",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 4, then add 6.” What is the output for an input of 3?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1604,9 +1620,9 @@
           "correct_answer": "17",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 5, then add 7.” What is the output for an input of 2?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1657,9 +1673,9 @@
           "correct_answer": "24",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 2, then add 8.” What is the output for an input of 8?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1716,9 +1732,9 @@
           "correct_answer": "30",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 3, then add 9.” What is the output for an input of 7?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1769,9 +1785,9 @@
           "correct_answer": "34",
           "misconception_tag": "pattern_rule_error",
           "hints": [
-            "🟣 FIND: Read the rule in order. 'Multiply, then add' means two separate steps.",
-            "🔵 TABLE: For every input x, calculate 3 × x + 1; check at least two rows.",
-            "🟢 TRY ANOTHER: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
+            "Focus: In “A pattern table follows the rule “multiply by 4, then add 10.” What is the output for an input of 6?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: For every input x, calculate 3 × x + 1; check at least two rows.",
+            "Verify: With x = 2, 3 × 2 + 1 = 7; with x = 4, 3 × 4 + 1 = 13. Use your question's input."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1838,9 +1854,9 @@
           "correct_answer": "(1, 4)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point A shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1878,9 +1894,9 @@
           "correct_answer": "(2, 6)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point B shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1924,9 +1940,9 @@
           "correct_answer": "(3, 2)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point C shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -1964,9 +1980,9 @@
           "correct_answer": "(4, 5)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point D shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2010,9 +2026,9 @@
           "correct_answer": "(5, 1)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point E shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2050,9 +2066,9 @@
           "correct_answer": "(6, 3)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point F shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2096,9 +2112,9 @@
           "correct_answer": "(2, 5)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point G shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2136,9 +2152,9 @@
           "correct_answer": "(3, 6)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point H shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2182,9 +2198,9 @@
           "correct_answer": "(4, 1)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point I shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2222,9 +2238,9 @@
           "correct_answer": "(5, 4)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Read the axes: x runs left-to-right; y runs bottom-to-top.",
-            "🔵 MOVE: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
-            "🟢 TRY ANOTHER: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
+            "Focus: In “What ordered pair names point J shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Start at (0,0). Move x spaces RIGHT, then y spaces UP. Write (x, y) in that order.",
+            "Verify: (4,2) means right 4 and up 2. Locate your question's point without reversing coordinates."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2278,9 +2294,9 @@
           "correct_answer": "(6 + 7) × 4",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “A maker fair has 4 tables. Each table needs 6 blue cards and 7 gold cards. Write an expression for all the cards.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2324,9 +2340,9 @@
           "correct_answer": "(8 + 5) × 6",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “A maker fair has 6 tables. Each table needs 8 blue cards and 5 gold cards. Write an expression for all the cards.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2376,9 +2392,9 @@
           "correct_answer": "72",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “Evaluate (15 + 3) × 4.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2420,9 +2436,9 @@
           "correct_answer": "80",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “Evaluate (9 + 7) × 5.” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2470,9 +2486,9 @@
           "correct_answer": "21",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “Use the rule “multiply by 2, then add 3.” What output matches input 9?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2523,9 +2539,9 @@
           "correct_answer": "29",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “Use the rule “multiply by 4, then add 1.” What output matches input 7?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2582,9 +2598,9 @@
           "correct_answer": "28",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “Use the rule “multiply by 3, then add 4.” What output matches input 8?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2635,9 +2651,9 @@
           "correct_answer": "(1, 6)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “What ordered pair names point K shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2675,9 +2691,9 @@
           "correct_answer": "(4, 2)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “What ordered pair names point L shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",
@@ -2721,9 +2737,9 @@
           "correct_answer": "(6, 5)",
           "misconception_tag": "coordinate_order_reversal",
           "hints": [
-            "🟣 FIND: Is this asking for an expression, a value, a pattern or a point?",
-            "🔵 CHOOSE: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
-            "🟢 TRY ANOTHER: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
+            "Focus: In “What ordered pair names point M shown on the coordinate plane?” identify the quantities, operation words, grouping or coordinate order before calculating.",
+            "Strategy: Group quantities with parentheses; calculate grouped operations first; apply a pattern rule to every row; plot x before y.",
+            "Verify: (3 + 2) × 4 → 5 × 4 → 20. For coordinates, (2,4) means right 2, up 4. Choose the method your question needs."
           ],
           "feedback": {
             "correct": "Correct. Your steps and the model agree.",

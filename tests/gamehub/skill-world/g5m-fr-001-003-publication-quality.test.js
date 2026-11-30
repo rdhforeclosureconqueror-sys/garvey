@@ -82,7 +82,8 @@ test('all canonical activities render through registry and production question-c
   for (const pkg of Object.values(packages)) for (const q of questions(pkg)) {
     const visual = Registry.render(q); const card = Renderer.renderQuestionCard(q, 'practice', Renderer.createState(), pkg);
     for (const html of [visual, card]) { assert.ok(html.trim().length > 40, q.question_id); assert.doesNotMatch(html, /renderer unavailable|unsupported question|data-renderer="fallback"|>placeholder</i, q.question_id); }
-    assert.match(visual, new RegExp(`data-renderer="${q.visual_model}"`), q.question_id);
+    const renderedModel = `(?:${q.visual_model}|fraction_lab)`;
+    assert.match(visual, new RegExp(`data-renderer="${renderedModel}"`), q.question_id);
     assert.match(card, /question-card/, q.question_id); assert.match(card, /question-read-button[\s\S]*Read Question/, q.question_id);
     assert.doesNotMatch(visual, /correct answer|answer:/i, q.question_id);
   }

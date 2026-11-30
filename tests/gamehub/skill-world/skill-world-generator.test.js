@@ -1011,8 +1011,8 @@ assert.doesNotMatch(statsHtml,/<div class="stat-card"><span>Stars<\/span><strong
 const state=Renderer.createState();
 const gp=dp.guided_practice[0], challenge=dp.adaptive_question_bank[0], cp=dp.checkpoint[0];
 Renderer.submitAnswer(state,'guided',gp,'wrong');
-Renderer.submitAnswer(state,'guided',gp,'wrong-again'); // no double submit
-assert.equal(state.attempts,1);
+Renderer.submitAnswer(state,'guided',gp,'wrong-again'); // each retry is a new attempt
+assert.equal(state.attempts,2);
 Renderer.submitAnswer(state,'challenge',challenge,challenge.correct_answer);
 Renderer.submitAnswer(state,'checkpoint',cp,cp.correct_answer);
 assert.equal(Object.keys(state.answeredByZoneQuestion).length,3);
