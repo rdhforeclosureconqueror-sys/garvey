@@ -83,3 +83,39 @@ For each bounded change, review code and existing callers, fix defects, run rele
 - youth-development/content/grade5GeniusLearningLanes.js
 - server/geniusEvidenceSummaryService.js
 - PRs 906, 917, 918, 930, 931, 932 and 941
+
+## Six-stage SDLC execution record
+
+### 1. Planning
+Reference scope is Grade 4 Math and Grade 5 Math, 20 packages. Start with G4M_FR_002 and G5M_FR_001, then the other 18. Package acceptance requires teaching, saved evidence and parent readback. Inventory the other grades before ranking relative completeness.
+
+### 2. Requirements
+| ID | Learner or caregiver outcome | Acceptance evidence |
+| --- | --- | --- |
+| R1 | Child resumes the selected skill under the correct profile | Reload and child-switch checks |
+| R2 | Help teaches a different worked example while preserving current work | Mission and drill interaction |
+| R3 | A wrong answer permits a meaningful retry | Wrong then corrected answer in both modes |
+| R4 | A parent can distinguish supported success and independent success | Per-task support evidence and parent readback |
+| R5 | Answer reveal is explicit and saved | Reveal then reload before another interaction |
+| R6 | Models express the prompt accurately and can be operated accessibly | Mathematical recomputation and touch/keyboard check |
+| R7 | Genius invitations, child choices and observed actions are traceable | Mapping-to-storage-to-report comparison |
+| R8 | Retention and transfer have identified tasks and timing | Delayed observation linked to prior practice |
+
+### 3. Design
+Keep the existing SkillPackage, shared renderer, progress service, evidence store and selected-child parent dashboard. Trace task identity, support, mode, outcome and content version through each boundary. Maintain a single authoritative mapping for each meaning. A help count at mission level alone cannot answer whether one specific correct response used help.
+
+### 4. Development
+First source-confirmed defect: mission Help, drill Help and mission Show Answer update browser state without calling the existing progress save. Other submission handlers already call that save. Fix these three event paths first so closing the page immediately after these actions does not depend on a later answer to trigger a write.
+
+Subsequent work must check mission retry behavior, per-task help attribution, historical snapshots and parent projection before claiming R3–R5 complete.
+
+### 5. Testing
+For the first persistence fix, execute the actual three handlers with mocked renderer and progress transport and confirm each triggers one save with the changed state. Check normal answer submission still saves once. Check inline script syntax. This is a targeted regression check; authenticated database readback remains a separate acceptance result.
+
+For each reference skill, execute the twelve acceptance columns above, linking each result to a requirement. Report automated, deployed and user-verified results separately.
+
+### 6. Deployment and maintenance
+Review and merge the planning document, then review, fix and merge bounded implementation changes after their relevant checks pass. Confirm CI and deployment status through available integrations. When a service or authenticated session is unavailable, record the precise unverified acceptance item and continue independent work. Use the same change ledger for follow-up defects and rollout to the remaining grades.
+
+### Current evidence
+Planning and requirements are documented. Source inspection identified the three missing progress-save calls. Runtime regression checks, production deployment and child-specific parent readback for that fix are pending.
