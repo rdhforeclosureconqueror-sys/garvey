@@ -44,3 +44,12 @@ test("answer reveal after an incorrect response is saved and closes further scor
   assert.equal(state.correct, 0);
   assert.equal(state.attempts, 1);
 });
+
+test("geometry levels match their declared triangle, quadrilateral and hierarchy focus", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../public/gamehub/skill-world/content/G5M_GM_002.skill-package.v1.json"), "utf8"));
+  assert.ok(pkg.level_banks[1].questions.every(q => /triangle/i.test(q.prompt)));
+  assert.ok(pkg.level_banks[1].questions.some(q => q.correct_answer === "scalene"));
+  assert.ok(pkg.level_banks[2].questions.some(q => q.correct_answer === "parallelogram"));
+  assert.ok(pkg.level_banks[3].questions.some(q => q.correct_answer === "rhombus"));
+  assert.equal(new Set(pkg.level_banks.slice(1,4).flatMap(b => b.questions.map(q => q.prompt))).size, 30);
+});
