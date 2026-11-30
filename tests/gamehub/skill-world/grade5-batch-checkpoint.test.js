@@ -19,6 +19,8 @@ for (const id of ids) {
         const html = Renderer.guidedHintHtml(question, pkg);
         assert.match(html, /guided-help/);
         assert.match(html, /<details>/);
+        assert.match(html, /Read step 1/);
+        assert.match(html, /data-audio-text=/);
       }
     }
   });
