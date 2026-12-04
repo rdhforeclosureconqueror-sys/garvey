@@ -10,6 +10,7 @@
   // resolution here: the authenticated Garvey host is the sole writer.
   const ACTIVITY_AREA = Object.freeze({
     "rainbow-syllables": "phonics",
+    "rainbow-math": "mathematics",
     "rainbow-writing": "writing",
     "rainbow-grammar": "grammar",
     "word-power": "vocabulary",
