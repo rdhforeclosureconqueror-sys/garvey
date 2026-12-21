@@ -40,7 +40,8 @@ function createGarveyActivityEvidenceController({pool,resolveParentSession,resol
   }
   async function list(req){
     const gate=await prepare(req,false);if(gate.status)return gate;
-    const result=await read({pool,actor:gate.actor,ownedChild:gate.ownedChild});
+    const result=await read({pool,actor:gate.actor,ownedChild:gate.ownedChild,
+      ...(req.query?.activity === "rainbow-math" ? {mathOnly:true,limit:100} : {})});
     return {status:result.ok?200:403,body:result};
   }
   return {write,list};

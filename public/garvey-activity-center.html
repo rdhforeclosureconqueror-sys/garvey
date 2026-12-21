@@ -24,6 +24,7 @@
       padding: 20px;
       margin: 16px 0;
     }
+    [hidden] { display:none !important; }
     .games {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -76,6 +77,7 @@
     <section class="card">
       <h2>Practice worlds</h2>
       <div class="games" id="games" hidden>
+        <a data-game="/garvey-learning/rainbow-math-academy.html">Rainbow Math Academy</a>
         <a data-game="/garvey-learning/rainbow-syllable-academy.html"
           >Rainbow Syllable Academy</a
         ><a data-game="/garvey-learning/rainbow-writing-adventure.html"
@@ -110,6 +112,7 @@
       }
       async function loadContext() {
         childId = pick.value;
+        const selected = childId;
         games.hidden = true;
         btn.disabled = true;
         if (!childId) return;
@@ -117,6 +120,7 @@
         const { r, d } = await json(
           `/api/garvey-learning/children/${encodeURIComponent(childId)}/context`,
         );
+        if (selected !== pick.value) return;
         if (!r.ok) {
           status.textContent =
             d.error === "unauthenticated"
@@ -128,6 +132,9 @@
         if (d.consent_status === "granted") {
           status.textContent =
             "Activity history is on. Launch a practice world.";
+          games.querySelectorAll("[data-game]").forEach(a => {
+            a.href = a.dataset.game + "?child_id=" + encodeURIComponent(selected);
+          });
           games.hidden = false;
           return;
         }
@@ -165,14 +172,11 @@
           pick.innerHTML = "<option>Parent sign-in required</option>";
           return;
         }
-        pick.innerHTML =
-          '<option value="">Choose a child</option>' +
-          d.children
-            .map(
-              (c) =>
-                `<option value="${c.child_id}">${c.child_name || "Child"}${c.child_grade_band ? " · " + c.child_grade_band : ""}</option>`,
-            )
-            .join("");
+        pick.replaceChildren(new Option("Choose a child", ""));
+        for (const c of d.children) {
+          const grade = c.child_grade_band ? " · " + c.child_grade_band : "";
+          pick.add(new Option((c.child_name || "Child") + grade, c.child_id));
+        }
         if (requestedChildId && d.children.some((child) => String(child.child_id) === String(requestedChildId))) {
           pick.value = String(requestedChildId);
           await loadContext();

@@ -9,6 +9,7 @@
   // One shared, source-only activity event contract. No network or identity
   // resolution here: the authenticated Garvey host is the sole writer.
   const ACTIVITY_AREA = Object.freeze({
+    "rainbow-math": "math",
     "rainbow-syllables": "phonics",
     "rainbow-writing": "writing",
     "rainbow-grammar": "grammar",
