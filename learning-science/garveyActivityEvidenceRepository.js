@@ -3,7 +3,7 @@
 // All identities and caregiver consent must be server-resolved.
 const { verifyLearningHistoryConsent, PURPOSE } = require("./verifyLearningHistoryConsent");
 const { resolveStoredChildConsent } = require("./childConsentRepository");
-const AREAS = Object.freeze({"rainbow-syllables":"phonics","rainbow-writing":"writing","rainbow-grammar":"grammar","word-power":"vocabulary","word-detective":"vocabulary","mission-planner":"executive_support"});
+const AREAS = Object.freeze({"rainbow-math":"math","rainbow-syllables":"phonics","rainbow-writing":"writing","rainbow-grammar":"grammar","word-power":"vocabulary","word-detective":"vocabulary","mission-planner":"executive_support"});
 const TYPES = new Set(["task_started","rule_changed","answer_submitted","retry","hint_used","support_used","plan_revised","reflection_submitted","activity_completed"]);
 const OUTCOMES = new Set(["correct","incorrect","unscored","not_applicable"]);
 const TAGS = new Set(["sequencing","rule_switching","working_hold","selective_attention","self_reflection","persistence","language_explanation","symbolic_translation"]);
@@ -71,13 +71,14 @@ async function saveActivityEvidence({pool,actor,ownedChild,event}={}) {
     return {ok:true,saved:inserted.rowCount===1,duplicate:inserted.rowCount!==1};
   }catch(err){if(open)await client.query("ROLLBACK");throw err}finally{client.release()}
 }
-async function readActivityEvidence({pool,actor,ownedChild,limit=40}={}) {
+async function readActivityEvidence({pool,actor,ownedChild,mathOnly=false,limit=40}={}) {
   if(!pool||typeof pool.query!=="function")throw new TypeError("pool required");
   const {parentId,childId}=verifyIdentity(actor,ownedChild);
   if(!Number.isInteger(limit)||limit<1||limit>100)throw new TypeError("invalid limit");
   const consent=await resolveStoredChildConsent({pool,parentProfileId:parentId,learnerId:childId});
   if(!consentOk(consent,parentId,childId))return {ok:false,error:"caregiver_consent_required",events:[]};
-  const result=await pool.query("SELECT event_key,session_id,activity_id,skill_id,practice_tags,genius_dimension_codes,observation,created_at FROM garvey_learning_activity_events WHERE child_id=$1 AND parent_profile_id=$2 AND event_type='learning_activity' AND observation->>'schema_version'='garvey_bridge_v1' ORDER BY created_at DESC,id DESC LIMIT $3",[childId,parentId,limit]);
+  const filter = mathOnly ? " AND activity_id='rainbow-math'" : "";
+  const result=await pool.query("SELECT event_key,session_id,activity_id,skill_id,practice_tags,genius_dimension_codes,observation,created_at FROM garvey_learning_activity_events WHERE child_id=$1 AND parent_profile_id=$2 AND event_type='learning_activity' AND observation->>'schema_version'='garvey_bridge_v1'" + filter + " ORDER BY created_at DESC,id DESC LIMIT $3",[childId,parentId,limit]);
   return {ok:true,events:(result.rows||[]).map(r=>({event_key:r.event_key,session_id:r.session_id,
     activity_id:r.activity_id,skill_id:r.skill_id,practice_tags:r.practice_tags,
     opportunity_codes:r.genius_dimension_codes,observed_event_type:r.observation?.event_type,
