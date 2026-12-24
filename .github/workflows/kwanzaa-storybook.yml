@@ -1,0 +1,22 @@
+name: Kwanzaa storybook browser qualification
+on:
+  pull_request:
+    paths:
+      - 'public/kwanzaa/**'
+      - 'public/youth-development.html'
+      - 'tests/kwanzaa-storybook.spec.cjs'
+      - '.github/workflows/kwanzaa-storybook.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/kwanzaa-storybook.spec.cjs --workers=1
