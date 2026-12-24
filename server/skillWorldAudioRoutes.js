@@ -44,6 +44,24 @@ function createSkillWorldAudioRouter(options = {}) {
   const cacheRoot = path.resolve(options.cache_dir || path.join(__dirname, "..", "public", "generated-audio", "skill-world"));
   const publicUrlPrefix = String(options.public_url_prefix || "/generated-audio/skill-world").replace(/\/+$/, "");
 
+  const pool = options.pool;
+  let tableReady;
+  function ensureTable() {
+    if (!tableReady) tableReady = pool.query("CREATE TABLE IF NOT EXISTS garvey_narration_cache (hash varchar(32) PRIMARY KEY, format varchar(3) NOT NULL, audio bytea NOT NULL, created_at timestamptz NOT NULL DEFAULT now())").catch(error => { tableReady = null; throw error; });
+    return tableReady;
+  }
+  router.get("/cached/:file", async (req,res) => {
+    const match = /^([a-f0-9]{32})\.(mp3|wav)$/.exec(req.params.file);
+    if (!pool || !match) return res.sendStatus(404);
+    try {
+      await ensureTable();
+      const result = await pool.query("SELECT audio FROM garvey_narration_cache WHERE hash=$1 AND format=$2", [match[1],match[2]]);
+      if (!result.rows.length) return res.sendStatus(404);
+      res.set("Cache-Control","public, max-age=31536000, immutable");
+      return res.type(match[2] === "mp3" ? "audio/mpeg" : "audio/wav").send(result.rows[0].audio);
+    } catch { return res.sendStatus(503); }
+  });
+
   async function ensureCacheRoot() {
     await fs.mkdir(cacheRoot, { recursive: true });
   }
@@ -72,8 +90,17 @@ function createSkillWorldAudioRouter(options = {}) {
     const hash = createSkillWorldAudioHash({ text, voice, format, speed, pitch });
     const fileName = `${hash}.${format}`;
     const filePath = path.join(cacheRoot, fileName);
-    const audioUrl = `${publicUrlPrefix}/${fileName}`;
+    const durable = Boolean(pool && req.body?.durable === true);
+    const audioUrl = durable ? `/api/skill-world/cached/${fileName}` : `${publicUrlPrefix}/${fileName}`;
+    if (durable) {
+      try {
+        await ensureTable();
+        const existing = await pool.query("SELECT 1 FROM garvey_narration_cache WHERE hash=$1 AND format=$2",[hash,format]);
+        if (existing.rows.length) return res.json({audio_url:audioUrl,cached:true,request_id:requestId});
+      } catch { return fail(503,"durable_cache_read","audio_cache_unavailable"); }
+    }
 
+    if (!durable) {
     try { await ensureCacheRoot(); } catch (error) { return fail(503, "cache_directory", "audio_cache_unavailable"); }
 
     try {
@@ -86,6 +113,7 @@ function createSkillWorldAudioRouter(options = {}) {
       if (err?.code !== "ENOENT") return fail(503, "cache_read", "audio_cache_read_failed");
     }
 
+    }
     const headers = { "content-type": "application/json" };
     const ttsToken = String(process.env.SKILL_WORLD_TTS_TOKEN || "").trim();
     if (ttsToken) {
@@ -117,7 +145,7 @@ function createSkillWorldAudioRouter(options = {}) {
       return fail(502, "upstream_audio_empty", "tts_upstream_empty_audio");
     }
 
-    try { await fs.writeFile(filePath, audioBytes); } catch (error) { return fail(503, "cache_write", "audio_cache_write_failed"); }
+    try { if (durable) await pool.query("INSERT INTO garvey_narration_cache(hash,format,audio) VALUES($1,$2,$3) ON CONFLICT(hash) DO NOTHING",[hash,format,audioBytes]); else await fs.writeFile(filePath, audioBytes); } catch (error) { return fail(503, "cache_write", "audio_cache_write_failed"); }
     diagnose("audio_ready", { cached: false, bytes: audioBytes.length });
     return res.status(200).json({ audio_url: audioUrl, cached: false, request_id: requestId });
   });
