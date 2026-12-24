@@ -2145,6 +2145,7 @@ app.use("/api/evolution", evolutionRoutes({ pool, ensureTenant }));
 app.use("/api/archetype-engines", createArchetypeEnginesRouter({ pool }));
 app.use("/api/assessment/voice", createAssessmentVoiceRouter());
 app.use("/api/skill-world", createSkillWorldAudioRouter());
+app.use("/api/kwanzaa/audio", require("./kwanzaaAudioRoutes").createKwanzaaAudioRouter());
 
 async function persistYouthAssessmentForAccount({
   accountCtx,
