@@ -15,7 +15,7 @@ let speedIndex=0,lastDropAt=0;
 let resolving=false,epoch=0;let fresh=new Set(),board=Array(W*H).fill(null),selected=-1,seconds=0,score=0,matches=0,level=1,playing=false,over=false,timer=null,best=0,round=0;
 try{best=Math.max(0,Number(localStorage.getItem(storage))||0)}catch(_){}
 const panel=document.createElement('section');panel.className='cascade';panel.id='symbolCascade';panel.setAttribute('aria-label','Adinkra Symbol Cascade game');
-panel.innerHTML='<div class="cascade-head"><div><div class="eyebrow">Play while you listen</div><h3>Adinkra Symbol Cascade</h3></div><div class="cascade-score"><strong id="cascadeScore">0</strong><small>Points</small></div></div><p class="cascade-help">Four rows are already filled, with ten empty rows above. Watch new symbols tumble into the lowest open spaces like colorful sand. Tap two symbols to swap them. Matches from your swaps or natural falls burst and reveal the symbol name. New symbols favor nearby playable pairs, with occasional natural matches; each matched group is shown separately. Swaps stay in place even when they do not match. Keep the tank from filling while you listen to the Keeper.</p><div class="cascade-stats"><span id="cascadeTime">Time 0s</span><span id="cascadeLevel">Level 1 · gentle pace</span><span id="cascadeBest">Best 0s</span></div><div class="cascade-tank-wrap"><div class="cascade-tank" id="cascadeTank" role="group" aria-label="Symbol tank"></div><div id="cascadeBurst" class="cascade-burst" aria-hidden="true"></div></div><div id="cascadeStatus" class="cascade-status" role="status" aria-live="polite">Ready to play?</div><div class="cascade-controls"><button type="button" id="cascadeStart" class="gold">Start game</button><button type="button" id="cascadeReset" class="outline">New game</button></div><p class="cascade-help">Choose Gentle, Steady, or Rapid speed at any time. Matches pause briefly so you can recognize each symbol. Your longest survival time is saved in this browser. This practice game does not determine gate advancement.</p>';
+panel.innerHTML='<div class="cascade-head"><div><div class="eyebrow">Play while you listen</div><h3>Adinkra Symbol Cascade</h3></div><div class="cascade-score"><strong id="cascadeScore">0</strong><small>Points</small></div></div><p class="cascade-help">Four rows are already filled, with ten empty rows above. Watch new symbols tumble into the lowest open spaces like colorful sand. Tap two identical symbols anywhere in the tank to clear that pair, reveal its name and earn 20 points. Falling symbols never score automatically. Tap two different symbols to swap their positions. Keep the tank from filling while you listen to the Keeper.</p><div class="cascade-stats"><span id="cascadeTime">Time 0s</span><span id="cascadeLevel">Level 1 · gentle pace</span><span id="cascadeBest">Best 0s</span></div><div class="cascade-tank-wrap"><div class="cascade-tank" id="cascadeTank" role="group" aria-label="Symbol tank"></div><div id="cascadeBurst" class="cascade-burst" aria-hidden="true"></div></div><div id="cascadeStatus" class="cascade-status" role="status" aria-live="polite">Ready to play?</div><div class="cascade-controls"><button type="button" id="cascadeStart" class="gold">Start game</button><button type="button" id="cascadeReset" class="outline">New game</button></div><p class="cascade-help">Choose Gentle, Steady, or Rapid speed at any time. Matches pause briefly so you can recognize each symbol. Your longest survival time is saved in this browser. This practice game does not determine gate advancement.</p>';
 host.insertAdjacentElement('afterend',panel);
 const speedControl=document.createElement('div');speedControl.className='cascade-speed-control';speedControl.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;color:#f5d78b';speedControl.innerHTML='<label for="cascadeSpeed">Drop speed</label><select id="cascadeSpeed" aria-label="Choose falling symbol speed" style="font:inherit;padding:9px 12px;border:2px solid #d5ac60;border-radius:10px;background:#fff;color:#173e32"><option value="0">1 · Gentle (1.55s)</option><option value="1">2 · Steady (1.0s)</option><option value="2">3 · Rapid (0.65s)</option></select>';panel.querySelector('.cascade-controls').before(speedControl);
 const el=id=>document.getElementById(id),tank=el('cascadeTank'),status=el('cascadeStatus'),start=el('cascadeStart');
@@ -38,22 +38,7 @@ function draw(){
 function gravity(){
  for(let x=0;x<W;x++){const pieces=[];for(let y=H-1;y>=0;y--){const v=board[index(x,y)];if(v!==null)pieces.push(v)}for(let y=H-1;y>=0;y--)board[index(x,y)]=pieces[H-1-y]??null}
 }
-function groups(){
- const visited=new Set(),result=[];
- for(let i=0;i<board.length;i++){if(board[i]===null||visited.has(i))continue;const symbol=board[i],queue=[i],group=[];visited.add(i);
-  while(queue.length){const at=queue.pop(),x=at%W,y=Math.floor(at/W);group.push(at);
-   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||nx>=W||ny<0||ny>=H)continue;const next=index(nx,ny);if(!visited.has(next)&&board[next]===symbol){visited.add(next);queue.push(next)}}}
-  if(group.length>=2)result.push(group)
- }
- return result
-}
-function burst(){
- let total=0,chain=0;
- while(chain++<W*H){const matched=groups();if(!matched.length)break;for(const group of matched){for(const i of group){board[i]=null;total++}}gravity()}
- if(total){score+=total*20;matches+=total;status.textContent='✨ '+total+' symbols matched! +'+(total*20)+' points';const effect=el('cascadeBurst');effect.textContent='✦ 🪙 ✨ +'+(total*10);effect.classList.remove('pop');void effect.offsetWidth;effect.classList.add('pop');}
- return total
-}
-function swap(i){if(!playing||over||resolving||board[i]===null)return;if(selected<0){selected=i;draw();return}if(selected===i){selected=-1;draw();return}const a=selected;[board[a],board[i]]=[board[i],board[a]];selected=-1;draw();resolveMatches()}
+function swap(i){if(!playing||over||resolving||board[i]===null)return;if(selected<0){selected=i;draw();return}if(selected===i){selected=-1;draw();return}const a=selected;selected=-1;if(board[a]===board[i]){resolveMatch(a,i);return}[board[a],board[i]]=[board[i],board[a]];draw()}
 function seedTank(){
  // Four complete bottom rows; avoid automatic neighboring matches on the starting board.
  for(let y=H-START_ROWS;y<H;y++)for(let x=0;x<W;x++){
@@ -105,46 +90,25 @@ function drop(){
  fresh.add(index(x,y));
  return true
 }
-function resolveMatches(){
- if(resolving||over)return;
- const matched=groups();
- if(!matched.length)return;
- resolving=true;
- const version=epoch;
- // Show and score one connected group at a time, never erase unrelated matches silently.
- function nextGroup(){
-  if(version!==epoch||over)return;
-  const group=groups()[0];
-  if(!group){resolving=false;draw();if(board.slice(0,W).every(v=>v!==null))finish();return}
-  const symbol=board[group[0]];
-  draw();
-  for(const i of group){const cell=tank.children[i];if(cell)cell.classList.add('cascade-matching')}
-  const effect=el('cascadeBurst');effect.replaceChildren();
-  const preview=symbolArt(symbol);preview.setAttribute('aria-label',names[symbol]);
-  const label=document.createElement('strong');label.textContent=names[symbol]+' · +20 points';
-  effect.append(preview,label);effect.classList.add('cascade-preview');
-  status.textContent='Match found: '+names[symbol]+'! +20 points.';
-  setTimeout(()=>{
-   if(version!==epoch||over)return;
-   for(const i of group)board[i]=null;
-   score+=20;matches++;gravity();draw();
-   effect.classList.remove('cascade-preview');effect.replaceChildren();
-   status.textContent='✨ '+names[symbol]+' matched! +20 points';
-   // Give each different symbol its own readable reveal.
-   setTimeout(nextGroup,350);
-  },1250);
- }
- nextGroup();
+function resolveMatch(a,b){
+ if(resolving||over||a===b||board[a]===null||board[a]!==board[b])return;
+ const symbol=board[a],version=epoch;resolving=true;draw();
+ for(const i of [a,b])tank.children[i]?.classList.add('cascade-matching');
+ const effect=el('cascadeBurst');effect.replaceChildren();
+ const preview=symbolArt(symbol),label=document.createElement('strong');
+ label.textContent=names[symbol]+' · +20 points';effect.append(preview,label);effect.classList.add('cascade-preview');
+ status.textContent='Match found: '+names[symbol]+'! +20 points.';
+ setTimeout(()=>{if(version!==epoch||over)return;board[a]=null;board[b]=null;score+=20;matches++;gravity();resolving=false;effect.classList.remove('cascade-preview');effect.replaceChildren();draw()},1250);
 }
 function tick(){
  if(!playing||over||resolving||document.hidden)return;
  seconds+=(SPEEDS[speedIndex].ms/1000);level=Math.min(3,1+Math.floor(seconds/35));
- if(drop()){draw();resolveMatches()}
+ if(drop()){draw()}
  else draw();
 }
 function finish(){over=true;playing=false;clearInterval(timer);timer=null;persistBest();status.textContent='Tank full! You lasted '+seconds+' seconds and earned '+score+' points. Try again to beat your record.';start.textContent='Play again'}
 function setTimer(){clearInterval(timer);timer=null;if(playing&&!document.hidden&&panel.hidden===false)timer=setInterval(tick,SPEEDS[speedIndex].ms)}
-function startGame(){if(over){newGame()}playing=!playing;start.textContent=playing?'Pause game':'Resume game';status.textContent=playing?'Keep the tank clear. Swap any two symbols!':'Paused — your board is safe.';setTimer();draw()}
+function startGame(){if(over){newGame()}playing=!playing;start.textContent=playing?'Pause game':'Resume game';status.textContent=playing?'Keep the tank clear. Tap two matching symbols!':'Paused — your board is safe.';setTimer();draw()}
 function newGame(){clearInterval(timer);timer=null;epoch++;resolving=false;el('cascadeBurst').classList.remove('cascade-preview');el('cascadeBurst').replaceChildren();board=Array(W*H).fill(null);fresh.clear();selected=-1;seconds=0;score=0;matches=0;level=1;playing=false;over=false;round++;seedTank();start.textContent='Start game';status.textContent='Four rows ready. Start when you are ready!';draw()}
 function syncVisibility(){const story=document.getElementById('step')?.textContent.includes('The story')===true;panel.hidden=!story;if(!story){clearInterval(timer);timer=null}else if(playing)setTimer()}
 el('cascadeSpeed').addEventListener('change',event=>{speedIndex=Number(event.target.value);setTimer();draw();status.textContent='Speed set to '+SPEEDS[speedIndex].name+' — '+(SPEEDS[speedIndex].ms/1000)+' seconds per drop.'});
