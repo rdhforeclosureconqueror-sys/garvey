@@ -1,0 +1,16 @@
+/* Shared educational-page visual identity; no game styles. */
+body{background:#10251d;color:#f8e9cc}
+header{position:relative;isolation:isolate;overflow:hidden;background:#123c2d url('images/2B792133-E249-43EC-82DE-EDD77C47BDD0.png') center/cover no-repeat;padding:clamp(32px,7vw,80px) 16px}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#08181077,#081810e6)}
+header h1{font:bold clamp(32px,7vw,64px)/1.12 Georgia,serif;text-shadow:0 3px 18px #000;animation:kwUnfold 1.1s both}
+header small{display:block;letter-spacing:.16em;animation:kwRise .7s both}
+header p,header>div,header>strong{animation:kwRise .8s .45s both}
+main>a,main>p>a{color:#f3d28a}
+main article,main section{color:#20291f}
+main>article,main>section{background:#fff9eb;box-shadow:0 8px 24px #0004}
+.footer{color:#e5cfa7}
+button:not(:disabled):not(.puzzle-piece){transition:transform .2s,box-shadow .2s}
+button:not(:disabled):not(.puzzle-piece):hover{transform:translateY(-2px);box-shadow:0 3px 8px #0003}
+@keyframes kwRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes kwUnfold{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){header *,button{animation:none!important;transition:none!important}}
